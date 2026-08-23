@@ -1,0 +1,16 @@
+{
+  "name": "FLAMES — Find Your Relationship",
+  "short_name": "FLAMES",
+  "description": "A cinematic two-name relationship ritual with shareable readings.",
+  "display": "standalone",
+  "background_color": "#121010",
+  "theme_color": "#121010",
+  "icons": [
+    {
+      "src": "/media/flames-relay-mark.webp",
+      "sizes": "1920x1920",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
