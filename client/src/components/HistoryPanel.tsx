@@ -3,7 +3,7 @@
 import { ArrowUpRight, History, LayoutGrid } from "lucide-react";
 import type { ResultTone } from "@/lib/flames";
 
-export interface HistoryItem { id: string; first: string; second: string; label: string; letter: string; timestamp: string; tone: ResultTone; description: string; remainingCount: number; commonCount: number; note: string; }
+export interface HistoryItem { id: string; first: string; second: string; label: string; letter: string; timestamp: string; createdAt: string; tone: ResultTone; description: string; remainingCount: number; commonCount: number; note: string; }
 interface HistoryPanelProps { items: HistoryItem[]; onRecall: (item: HistoryItem) => void; onOpenGallery?: () => void; }
 
 export function HistoryPanel({ items, onRecall, onOpenGallery }: HistoryPanelProps) {

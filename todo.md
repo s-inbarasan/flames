@@ -26,3 +26,10 @@
 - [x] Add import validation, duplicate handling, and user-facing archive feedback.
 - [x] Redesign the generated share/download card with a more editorial relation template and no sparkle iconography.
 - [x] Verify scroll position, reduced-motion behavior, animations, and compact mobile screens.
+
+## Searchable archive and mobile overhaul
+
+- [x] Audit the ritual, calculation, result, gallery, archive-transfer, and empty states at narrow mobile widths.
+- [x] Add local name and result search plus relation-type and date filters with an intentional empty state.
+- [x] Rework mobile action controls, touch targets, hierarchy, and sticky navigation across every screen state.
+- [x] Verify inputs, filters, card actions, import/export controls, scrolling, and reduced-motion behavior in preview.

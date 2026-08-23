@@ -6,7 +6,7 @@ import type { HistoryItem } from "@/components/HistoryPanel";
 export const ARCHIVE_FORMAT = "flames-afterglow-archive";
 export const ARCHIVE_VERSION = 1;
 
-export type ImportedReading = Pick<HistoryItem, "id" | "first" | "second" | "timestamp" | "note">;
+export type ImportedReading = Pick<HistoryItem, "id" | "first" | "second" | "timestamp" | "createdAt" | "note">;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -22,6 +22,7 @@ function toImportedReading(value: unknown): ImportedReading | null {
     first,
     second,
     timestamp: typeof value.timestamp === "string" ? value.timestamp.slice(0, 40) : "Imported reading",
+    createdAt: typeof value.createdAt === "string" && !Number.isNaN(Date.parse(value.createdAt)) ? value.createdAt : new Date().toISOString(),
     note: typeof value.note === "string" ? value.note.slice(0, 160) : "",
   };
 }

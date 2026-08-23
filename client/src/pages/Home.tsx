@@ -22,18 +22,19 @@ const MAX_ARCHIVE_ITEMS = 8;
 type Phase = "input" | "calculating" | "result" | "gallery";
 
 function formatTime() { return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date()); }
-function makeHistoryItem(result: FlamesResult, note = "", previous?: HistoryItem): HistoryItem { return { id: previous?.id ?? `${Date.now()}`, first: result.first, second: result.second, label: result.label, letter: result.finalLetter, timestamp: previous?.timestamp ?? formatTime(), tone: result.tone, description: result.description, remainingCount: result.remainingCount, commonCount: result.commonLetters.length, note: note.slice(0, 160) }; }
-function restoreHistory(value: unknown): HistoryItem[] { if (!Array.isArray(value)) return []; return value.flatMap((entry) => { const item = entry as Partial<HistoryItem>; if (typeof item.first !== "string" || typeof item.second !== "string") return []; const restored = calculateFlames(item.first, item.second); return [makeHistoryItem(restored, typeof item.note === "string" ? item.note : "", item.id ? { id: item.id, timestamp: typeof item.timestamp === "string" ? item.timestamp : formatTime() } as HistoryItem : undefined)]; }); }
+function makeHistoryItem(result: FlamesResult, note = "", previous?: Pick<HistoryItem, "id" | "timestamp" | "createdAt">): HistoryItem { return { id: previous?.id ?? `${Date.now()}`, first: result.first, second: result.second, label: result.label, letter: result.finalLetter, timestamp: previous?.timestamp ?? formatTime(), createdAt: previous?.createdAt ?? new Date().toISOString(), tone: result.tone, description: result.description, remainingCount: result.remainingCount, commonCount: result.commonLetters.length, note: note.slice(0, 160) }; }
+function restoreHistory(value: unknown): HistoryItem[] { if (!Array.isArray(value)) return []; return value.flatMap((entry) => { const item = entry as Partial<HistoryItem>; if (typeof item.first !== "string" || typeof item.second !== "string") return []; const restored = calculateFlames(item.first, item.second); const previous = item.id ? { id: item.id, timestamp: typeof item.timestamp === "string" ? item.timestamp : formatTime(), createdAt: typeof item.createdAt === "string" && !Number.isNaN(Date.parse(item.createdAt)) ? item.createdAt : new Date().toISOString() } : undefined; return [makeHistoryItem(restored, typeof item.note === "string" ? item.note : "", previous)]; }); }
 
 export default function Home() {
   const previewMode = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("preview") : null;
   const cardPreview = previewMode === "card";
+  const calculationPreview = previewMode === "calculation";
   const galleryPreview = previewMode === "gallery";
-  const previewResult = cardPreview ? calculateFlames("Maya", "Noah") : null;
+  const previewResult = cardPreview || calculationPreview ? calculateFlames("Maya", "Noah") : null;
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<{ first?: string; second?: string }>({});
-  const [phase, setPhase] = useState<Phase>(galleryPreview ? "gallery" : previewResult ? "result" : "input");
+  const [phase, setPhase] = useState<Phase>(galleryPreview ? "gallery" : calculationPreview ? "calculating" : previewResult ? "result" : "input");
   const [result, setResult] = useState<FlamesResult | null>(previewResult);
   const [timelineStep, setTimelineStep] = useState(0);
   const [eliminationStep, setEliminationStep] = useState(0);
@@ -47,7 +48,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (phase !== "calculating" || !result) return;
+    if (phase !== "calculating" || !result || calculationPreview) return;
     setTimelineStep(0); setEliminationStep(0);
     const timers: number[] = [];
     const schedule = (callback: () => void, delay: number) => { timers.push(window.setTimeout(callback, delay)); };
@@ -62,7 +63,7 @@ export default function Home() {
       setHistory((current) => { const next = [nextItem, ...current.filter((item) => item.first !== result.first || item.second !== result.second)].slice(0, MAX_ARCHIVE_ITEMS); try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch { /* best effort */ } return next; });
     }, 2920 + result.steps.length * 650 + 780);
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [phase, result]);
+  }, [phase, result, calculationPreview]);
 
   const currentRemaining = useMemo(() => {
     if (!result || eliminationStep === 0) return ["F", "L", "A", "M", "E", "S"] as const;
@@ -80,7 +81,7 @@ export default function Home() {
     if (normalizeName(second).length > 36) nextErrors.second = "Keep it under 36 letters.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
-    setPersonalNote(""); setResult(calculateFlames(first.trim(), second.trim())); setPhase("calculating");
+    setPersonalNote(""); setResult(calculateFlames(first.trim(), second.trim())); setPhase("calculating"); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20);
   };
 
   const reset = () => {
@@ -89,13 +90,13 @@ export default function Home() {
   };
   const persist = (items: HistoryItem[]) => { try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(items)); } catch { /* best effort */ } };
   const openGallery = () => { setArchiveNotice(""); setPhase("gallery"); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20); };
-  const recall = (item: HistoryItem) => { setFirst(item.first); setSecond(item.second); setPersonalNote(item.note); setPhase("input"); setResult(null); setErrors({}); };
+  const recall = (item: HistoryItem) => { setFirst(item.first); setSecond(item.second); setPersonalNote(item.note); setPhase("input"); setResult(null); setErrors({}); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20); };
   const openSaved = (item: HistoryItem) => { setResult(calculateFlames(item.first, item.second)); setPersonalNote(item.note); setPhase("result"); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const removeSaved = (item: HistoryItem) => { setHistory((current) => { const next = current.filter((entry) => entry.id !== item.id); persist(next); return next; }); };
   const updatePersonalNote = (nextNote: string) => { const note = nextNote.slice(0, 160); setPersonalNote(note); if (!result) return; setHistory((current) => { const existing = current.find((item) => item.first === result.first && item.second === result.second); const record = makeHistoryItem(result, note, existing); const next = existing ? current.map((item) => item.id === existing.id ? record : item) : [record, ...current].slice(0, MAX_ARCHIVE_ITEMS); persist(next); return next; }); };
   const archiveKey = (item: Pick<HistoryItem, "first" | "second">) => [normalizeName(item.first), normalizeName(item.second)].sort().join("::");
   const exportArchive = () => { if (!history.length) return; const payload = JSON.stringify(createArchiveExport(history), null, 2); const blob = new Blob([payload], { type: "application/json" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = `flames-kept-readings-${new Date().toISOString().slice(0, 10)}.json`; link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 500); setArchiveNotice("Archive exported. Keep the JSON file somewhere private, then import it on your other device."); };
-  const importArchive = async (file: File) => { try { if (file.size > 400_000) throw new Error("This archive is too large to import safely."); const imported = parseArchiveImport(await file.text()); const existing = new Set(history.map(archiveKey)); const accepted: HistoryItem[] = []; let duplicates = 0; imported.forEach((entry, index) => { const key = archiveKey(entry); if (existing.has(key)) { duplicates += 1; return; } existing.add(key); const restored = calculateFlames(entry.first, entry.second); accepted.push(makeHistoryItem(restored, entry.note, { id: `import-${Date.now()}-${index}-${entry.id}`, timestamp: entry.timestamp } as HistoryItem)); }); const available = Math.max(0, MAX_ARCHIVE_ITEMS - history.length); const additions = accepted.slice(0, available); if (!additions.length) { setArchiveNotice(duplicates ? "Those readings are already kept on this device." : "Your local archive is full. Remove a reading before importing more."); return; } const next = [...history, ...additions]; setHistory(next); persist(next); const skipped = imported.length - additions.length; setArchiveNotice(`Imported ${additions.length} ${additions.length === 1 ? "reading" : "readings"}${skipped ? `; ${skipped} duplicate or excess ${skipped === 1 ? "entry was" : "entries were"} skipped` : ""}.`); } catch (error) { setArchiveNotice(error instanceof Error ? error.message : "That archive could not be imported."); } };
+  const importArchive = async (file: File) => { try { if (file.size > 400_000) throw new Error("This archive is too large to import safely."); const imported = parseArchiveImport(await file.text()); const existing = new Set(history.map(archiveKey)); const accepted: HistoryItem[] = []; let duplicates = 0; imported.forEach((entry, index) => { const key = archiveKey(entry); if (existing.has(key)) { duplicates += 1; return; } existing.add(key); const restored = calculateFlames(entry.first, entry.second); accepted.push(makeHistoryItem(restored, entry.note, { id: `import-${Date.now()}-${index}-${entry.id}`, timestamp: entry.timestamp, createdAt: entry.createdAt })); }); const available = Math.max(0, MAX_ARCHIVE_ITEMS - history.length); const additions = accepted.slice(0, available); if (!additions.length) { setArchiveNotice(duplicates ? "Those readings are already kept on this device." : "Your local archive is full. Remove a reading before importing more."); return; } const next = [...history, ...additions]; setHistory(next); persist(next); const skipped = imported.length - additions.length; setArchiveNotice(`Imported ${additions.length} ${additions.length === 1 ? "reading" : "readings"}${skipped ? `; ${skipped} duplicate or excess ${skipped === 1 ? "entry was" : "entries were"} skipped` : ""}.`); } catch (error) { setArchiveNotice(error instanceof Error ? error.message : "That archive could not be imported."); } };
   const examplePair = () => { setFirst("Maya"); setSecond("Noah"); setErrors({}); };
 
   return <div className={`flames-shell phase-${phase}`}>
