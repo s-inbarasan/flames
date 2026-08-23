@@ -7,6 +7,7 @@ import type { FlamesResult } from "@/lib/flames";
 import { resultShareText } from "@/lib/flames";
 import { createResultCardImage, getResultPalette, getShareCardFileName } from "@/lib/shareCard";
 import { Textarea } from "@/components/ui/textarea";
+import { MarriageRing } from "@/components/MarriageRing";
 
 interface ResultCardProps { result: FlamesResult; note: string; onNoteChange: (note: string) => void; onTryAgain: () => void; }
 type ActionState = "idle" | "shared" | "downloaded" | "copied";
@@ -38,7 +39,7 @@ export function ResultCard({ result, note, onNoteChange, onTryAgain }: ResultCar
   return <section className="result-card">
     <div className={`relation-share-card tone-${result.tone}`} style={cardStyle} aria-label={`${result.label} FLAMES relation card for ${result.first} and ${result.second}`}>
       <div className="share-card-grain" aria-hidden="true" /><div className="share-card-orbit" aria-hidden="true"><span>F</span><span>L</span><span>A</span><span>M</span><span>E</span><span>S</span></div>
-      <div className="share-card-head"><span>FLAMES / FIELD READING</span><i>{result.finalLetter}</i></div>
+      <div className="share-card-head"><span>FLAMES / FIELD READING</span>{result.tone === "marriage" ? <MarriageRing className="marriage-ring-share" /> : <i>{result.finalLetter}</i>}</div>
       <div className="share-card-signal" aria-hidden="true"><span>{result.first.charAt(0)}</span><i /><b>{result.second.charAt(0)}</b><small>NAME RELAY / 06</small></div>
       <div className="share-card-body"><span className="share-card-label">{palette.label}</span><h2>{result.label}</h2><p>{result.description}</p></div>
       <div className="share-card-pair"><span>{result.first}</span><i>×</i><span>{result.second}</span></div>

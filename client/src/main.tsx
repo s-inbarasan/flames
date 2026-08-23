@@ -10,5 +10,6 @@ import "./portable-archive-polish.css";
 import "./responsive-share-card.css";
 import "./saved-cards-gallery.css";
 import "./mobile-search-overhaul.css";
+import "./marriage-ring.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);

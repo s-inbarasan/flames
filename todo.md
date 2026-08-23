@@ -33,3 +33,9 @@
 - [x] Add local name and result search plus relation-type and date filters with an intentional empty state.
 - [x] Rework mobile action controls, touch targets, hierarchy, and sticky navigation across every screen state.
 - [x] Verify inputs, filters, card actions, import/export controls, scrolling, and reduced-motion behavior in preview.
+
+## Archive safeguards and Marriage icon
+
+- [x] Add an accessible confirmation dialog before a saved reading is permanently removed.
+- [x] Add a premium ring icon for Marriage in the result reveal, gallery card, and generated share card.
+- [x] Verify confirmation, cancel, delete, and Marriage visuals across desktop and mobile views.

@@ -48,6 +48,16 @@ function fitText(context: CanvasRenderingContext2D, text: string, maxWidth: numb
   return minSize;
 }
 
+function drawMarriageRing(context: CanvasRenderingContext2D, x: number, y: number, accent: string, soft: string) {
+  context.save();
+  context.translate(x, y);
+  context.strokeStyle = accent; context.lineWidth = 10; context.shadowColor = `${accent}aa`; context.shadowBlur = 22;
+  context.beginPath(); context.ellipse(0, 18, 38, 34, 0, 0, Math.PI * 2); context.stroke();
+  context.shadowBlur = 0; context.fillStyle = soft; context.beginPath(); context.moveTo(0, -44); context.lineTo(24, -22); context.lineTo(0, 2); context.lineTo(-24, -22); context.closePath(); context.fill();
+  context.strokeStyle = accent; context.lineWidth = 3; context.stroke(); context.strokeStyle = "rgba(255,255,255,.72)"; context.lineWidth = 2; context.beginPath(); context.moveTo(-24, -22); context.lineTo(24, -22); context.moveTo(0, -44); context.lineTo(0, 2); context.stroke();
+  context.restore();
+}
+
 export function getShareCardFileName(result: FlamesResult) {
   const clean = (value: string) => value.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
   return `flames-${clean(result.first)}-${clean(result.second)}-${result.tone}.png`;
@@ -88,6 +98,7 @@ export async function createResultCardImage(result: FlamesResult, personalNote =
     context.strokeStyle = letter === result.finalLetter ? palette.accent : "rgba(255,255,255,.2)"; context.lineWidth = letter === result.finalLetter ? 3 : 1; context.beginPath(); context.arc(x, y, 25, 0, Math.PI * 2); context.stroke();
     context.fillStyle = letter === result.finalLetter ? palette.accent : "rgba(255,255,255,.55)"; context.textAlign = "center"; context.textBaseline = "middle"; context.font = "600 18px \"Space Grotesk\", Arial, sans-serif"; context.fillText(letter, x, y + 1);
   });
+  if (result.tone === "marriage") drawMarriageRing(context, 967, 245, palette.accent, palette.soft);
 
   context.fillStyle = "rgba(255,255,255,.56)"; context.textAlign = "left"; context.textBaseline = "alphabetic"; context.font = "600 18px \"IBM Plex Mono\", monospace"; context.fillText("FLAMES / FIELD READING", 86, 110);
   context.fillStyle = palette.accent; context.fillRect(86, 140, 76, 3); context.font = "600 16px \"IBM Plex Mono\", monospace"; context.fillText("KEPT SIGNAL / 06", 180, 149);
