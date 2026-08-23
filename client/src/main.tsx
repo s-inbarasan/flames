@@ -6,5 +6,6 @@ import App from "./App";
 import "./index.css";
 import "./relay-overrides.css";
 import "./cinematic-motion.css";
+import "./responsive-share-card.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);

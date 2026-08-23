@@ -21,11 +21,13 @@ type Phase = "input" | "calculating" | "result";
 function formatTime() { return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date()); }
 
 export default function Home() {
+  const cardPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get("preview") === "card";
+  const previewResult = cardPreview ? calculateFlames("Maya", "Noah") : null;
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<{ first?: string; second?: string }>({});
-  const [phase, setPhase] = useState<Phase>("input");
-  const [result, setResult] = useState<FlamesResult | null>(null);
+  const [phase, setPhase] = useState<Phase>(previewResult ? "result" : "input");
+  const [result, setResult] = useState<FlamesResult | null>(previewResult);
   const [timelineStep, setTimelineStep] = useState(0);
   const [eliminationStep, setEliminationStep] = useState(0);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -91,4 +93,3 @@ export default function Home() {
     <footer className="site-footer"><span>FLAMES / A NAME GAME FOR THE CURIOUS</span><span>Designed to be shared. Built to stay on your device.</span></footer>
   </div>;
 }
-
