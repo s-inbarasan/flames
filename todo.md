@@ -12,3 +12,10 @@
 - [x] Create relation-specific premium share cards with distinct color atmospheres and descriptive details.
 - [x] Generate an image card on the client and support native sharing, downloading, and text-copy fallbacks.
 - [x] Validate the result flow and sharing controls across responsive breakpoints.
+
+## Saved cards and personal notes
+
+- [x] Extend local result records with an optional personal note and reusable result metadata.
+- [x] Add note capture to the result card and include it in generated share images and text.
+- [x] Build a local saved-card gallery with preview, reopen, and remove controls.
+- [x] Validate persistence, share-card output, and responsive gallery presentation.

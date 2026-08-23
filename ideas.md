@@ -68,3 +68,6 @@ The mark is a compact six-ray spark made from two offset brackets that almost me
 - Preserve the asymmetrical editorial stage; do not collapse the desktop experience into a generic centered card.
 - Use glow only to mark active, meaningful states: connected names, current orbit position, and the final survivor.
 - Keep the result palette tasteful and tokenized so each relationship state feels distinct without changing the entire product identity.
+- Keep **Cinder Coral `#FF6B5F`** as the primary action and emotional-signal color; relation palettes may shade archival material but cannot replace the brand’s heat.
+- Treat every saved card as a preserved name ritual, always carrying a relay trace, paired initials, letter-orbit remnant, or counting mark.
+- Describe archive utilities as **kept readings** and **saved signals**, never generic storage or dashboard language.

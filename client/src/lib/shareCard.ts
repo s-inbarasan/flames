@@ -53,27 +53,29 @@ export function getShareCardFileName(result: FlamesResult) {
   return `flames-${clean(result.first)}-${clean(result.second)}-${result.tone}.png`;
 }
 
-export async function createResultCardImage(result: FlamesResult): Promise<Blob> {
+export async function createResultCardImage(result: FlamesResult, personalNote = ""): Promise<Blob> {
   const palette = getResultPalette(result.tone);
+  const note = personalNote.trim().slice(0, 160);
   const canvas = document.createElement("canvas");
-  canvas.width = 1200; canvas.height = 820;
+  canvas.width = 1200; canvas.height = note ? 900 : 820;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Canvas is unavailable in this browser.");
 
-  const gradient = context.createLinearGradient(0, 0, 1200, 820);
+  const canvasHeight = canvas.height;
+  const gradient = context.createLinearGradient(0, 0, 1200, canvasHeight);
   gradient.addColorStop(0, palette.deep);
   gradient.addColorStop(.55, "#11131c");
   gradient.addColorStop(1, "#0b0e15");
-  context.fillStyle = gradient; context.fillRect(0, 0, 1200, 820);
+  context.fillStyle = gradient; context.fillRect(0, 0, 1200, canvasHeight);
 
   const bloom = context.createRadialGradient(1000, 180, 0, 1000, 180, 450);
   bloom.addColorStop(0, `${palette.accent}70`); bloom.addColorStop(.35, `${palette.glow}2d`); bloom.addColorStop(1, "transparent");
-  context.fillStyle = bloom; context.fillRect(0, 0, 1200, 820);
-  const warmGlow = context.createRadialGradient(150, 780, 0, 150, 780, 430);
+  context.fillStyle = bloom; context.fillRect(0, 0, 1200, canvasHeight);
+  const warmGlow = context.createRadialGradient(150, canvasHeight - 40, 0, 150, canvasHeight - 40, 430);
   warmGlow.addColorStop(0, `${palette.glow}45`); warmGlow.addColorStop(1, "transparent");
-  context.fillStyle = warmGlow; context.fillRect(0, 0, 1200, 820);
+  context.fillStyle = warmGlow; context.fillRect(0, 0, 1200, canvasHeight);
 
-  context.strokeStyle = "rgba(255,255,255,.12)"; context.lineWidth = 2; roundedRect(context, 40, 40, 1120, 740, 38); context.stroke();
+  context.strokeStyle = "rgba(255,255,255,.12)"; context.lineWidth = 2; roundedRect(context, 40, 40, 1120, canvasHeight - 80, 38); context.stroke();
   context.setLineDash([9, 10]); context.strokeStyle = `${palette.accent}70`; context.beginPath(); context.arc(970, 250, 210, 0, Math.PI * 2); context.stroke(); context.setLineDash([]);
   context.strokeStyle = "rgba(255,255,255,.13)"; context.beginPath(); context.arc(970, 250, 160, 0, Math.PI * 2); context.stroke();
 
@@ -97,10 +99,11 @@ export async function createResultCardImage(result: FlamesResult): Promise<Blob>
   context.fillStyle = "rgba(246,242,233,.54)"; context.font = "600 15px \"IBM Plex Mono\", monospace"; context.fillText("THE PAIR", 112, 555);
   context.fillStyle = "#F6F2E9"; const pairLabel = `${result.first}  ×  ${result.second}`; const pairSize = fitText(context, pairLabel, 560, 34, 22, 500); context.font = `500 ${pairSize}px "Space Grotesk", Arial, sans-serif`; context.fillText(pairLabel, 112, 600);
 
-  context.strokeStyle = "rgba(255,255,255,.12)"; context.beginPath(); context.moveTo(86, 690); context.lineTo(1114, 690); context.stroke();
-  context.fillStyle = "rgba(255,255,255,.5)"; context.font = "500 14px \"IBM Plex Mono\", monospace"; context.fillText("TRADITIONAL FLAMES METHOD", 86, 733);
-  context.fillStyle = palette.accent; context.textAlign = "right"; context.font = "600 16px \"IBM Plex Mono\", monospace"; context.fillText(`FINAL LETTER / ${result.finalLetter}`, 1114, 733);
+  const footerY = note ? 810 : 690;
+  if (note) { context.fillStyle = "rgba(255,255,255,.09)"; roundedRect(context, 86, 650, 630, 112, 24); context.fill(); context.strokeStyle = `${palette.accent}55`; context.stroke(); context.fillStyle = palette.soft; context.textAlign = "left"; context.font = "600 14px \"IBM Plex Mono\", monospace"; context.fillText("A PERSONAL NOTE", 112, 688); context.fillStyle = "rgba(246,242,233,.78)"; context.font = "500 22px \"DM Sans\", Arial, sans-serif"; drawWrappedText(context, `“${note}”`, 112, 724, 560, 28, 2); }
+  context.strokeStyle = "rgba(255,255,255,.12)"; context.beginPath(); context.moveTo(86, footerY); context.lineTo(1114, footerY); context.stroke();
+  context.fillStyle = "rgba(255,255,255,.5)"; context.textAlign = "left"; context.font = "500 14px \"IBM Plex Mono\", monospace"; context.fillText("TRADITIONAL FLAMES METHOD", 86, footerY + 43);
+  context.fillStyle = palette.accent; context.textAlign = "right"; context.font = "600 16px \"IBM Plex Mono\", monospace"; context.fillText(`FINAL LETTER / ${result.finalLetter}`, 1114, footerY + 43);
 
   return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Unable to create the result card.")), "image/png"));
 }
-
