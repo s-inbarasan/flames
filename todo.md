@@ -39,3 +39,10 @@
 - [x] Add an accessible confirmation dialog before a saved reading is permanently removed.
 - [x] Add a premium ring icon for Marriage in the result reveal, gallery card, and generated share card.
 - [x] Verify confirmation, cancel, delete, and Marriage visuals across desktop and mobile views.
+
+## Relation motifs and Marriage celebration
+
+- [x] Define a distinct premium icon motif for Friends, Love, Affection, Enemies, and Siblings.
+- [x] Replace generic relation icons with the cohesive motif system in reveals, saved cards, and share cards.
+- [x] Add a Marriage-only celebration that is elegant, brief, and reduced-motion aware.
+- [x] Verify every relation treatment and the Marriage animation on desktop and mobile.

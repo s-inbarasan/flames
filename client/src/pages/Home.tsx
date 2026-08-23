@@ -26,11 +26,15 @@ function makeHistoryItem(result: FlamesResult, note = "", previous?: Pick<Histor
 function restoreHistory(value: unknown): HistoryItem[] { if (!Array.isArray(value)) return []; return value.flatMap((entry) => { const item = entry as Partial<HistoryItem>; if (typeof item.first !== "string" || typeof item.second !== "string") return []; const restored = calculateFlames(item.first, item.second); const previous = item.id ? { id: item.id, timestamp: typeof item.timestamp === "string" ? item.timestamp : formatTime(), createdAt: typeof item.createdAt === "string" && !Number.isNaN(Date.parse(item.createdAt)) ? item.createdAt : new Date().toISOString() } : undefined; return [makeHistoryItem(restored, typeof item.note === "string" ? item.note : "", previous)]; }); }
 
 export default function Home() {
-  const previewMode = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("preview") : null;
+  const previewParams = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
+  const previewMode = previewParams?.get("preview") ?? null;
+  const previewTone = previewParams?.get("tone") ?? "marriage";
+  const previewPairs: Record<string, [string, string]> = { friends: ["Ava", "Liam"], love: ["Olivia", "Ruby"], affection: ["Ava", "Henry"], marriage: ["Ava", "Ethan"], enemies: ["Ava", "Aisha"], siblings: ["Liam", "Mila"] };
+  const [previewFirst, previewSecond] = previewPairs[previewTone] ?? previewPairs.marriage;
   const cardPreview = previewMode === "card";
   const calculationPreview = previewMode === "calculation";
   const galleryPreview = previewMode === "gallery";
-  const previewResult = cardPreview || calculationPreview ? calculateFlames("Maya", "Noah") : null;
+  const previewResult = cardPreview || calculationPreview ? calculateFlames(previewFirst, previewSecond) : null;
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
   const [errors, setErrors] = useState<{ first?: string; second?: string }>({});

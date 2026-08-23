@@ -58,6 +58,17 @@ function drawMarriageRing(context: CanvasRenderingContext2D, x: number, y: numbe
   context.restore();
 }
 
+function drawRelationMotif(context: CanvasRenderingContext2D, tone: ResultTone, x: number, y: number, accent: string, soft: string) {
+  if (tone === "marriage") { drawMarriageRing(context, x, y, accent, soft); return; }
+  context.save(); context.translate(x, y); context.strokeStyle = accent; context.fillStyle = soft; context.lineCap = "round"; context.lineJoin = "round";
+  if (tone === "friends") { context.lineWidth = 7; context.beginPath(); context.arc(-15, 0, 17, 0, Math.PI * 2); context.stroke(); context.beginPath(); context.arc(15, 0, 17, 0, Math.PI * 2); context.stroke(); context.strokeStyle = soft; context.lineWidth = 5; context.beginPath(); context.moveTo(-5, 0); context.lineTo(5, 0); context.stroke(); }
+  if (tone === "love") { context.beginPath(); context.moveTo(0, 30); context.bezierCurveTo(-50, 0, -34, -38, 0, -9); context.bezierCurveTo(34, -38, 50, 0, 0, 30); context.closePath(); context.fill(); context.strokeStyle = accent; context.lineWidth = 4; context.stroke(); }
+  if (tone === "affection") { context.lineWidth = 3; for (let index = 0; index < 6; index += 1) { context.save(); context.rotate((Math.PI * 2 * index) / 6); context.beginPath(); context.ellipse(0, -17, 8, 21, 0, 0, Math.PI * 2); context.fillStyle = `${accent}33`; context.fill(); context.stroke(); context.restore(); } context.fillStyle = soft; context.beginPath(); context.arc(0, 0, 7, 0, Math.PI * 2); context.fill(); }
+  if (tone === "enemies") { context.lineWidth = 8; context.strokeStyle = accent; context.beginPath(); context.moveTo(-27, -28); context.lineTo(27, 28); context.moveTo(27, -28); context.lineTo(-27, 28); context.stroke(); context.strokeStyle = soft; context.lineWidth = 3; context.beginPath(); context.moveTo(-25, -26); context.lineTo(25, 24); context.moveTo(25, -26); context.lineTo(-25, 24); context.stroke(); }
+  if (tone === "siblings") { context.lineWidth = 4; context.beginPath(); context.arc(-15, -12, 10, 0, Math.PI * 2); context.arc(15, -12, 10, 0, Math.PI * 2); context.stroke(); context.beginPath(); context.moveTo(-15, 0); context.lineTo(0, 20); context.lineTo(15, 0); context.stroke(); context.strokeStyle = soft; context.beginPath(); context.moveTo(-23, 24); context.lineTo(23, 24); context.stroke(); }
+  context.restore();
+}
+
 export function getShareCardFileName(result: FlamesResult) {
   const clean = (value: string) => value.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
   return `flames-${clean(result.first)}-${clean(result.second)}-${result.tone}.png`;
@@ -98,7 +109,7 @@ export async function createResultCardImage(result: FlamesResult, personalNote =
     context.strokeStyle = letter === result.finalLetter ? palette.accent : "rgba(255,255,255,.2)"; context.lineWidth = letter === result.finalLetter ? 3 : 1; context.beginPath(); context.arc(x, y, 25, 0, Math.PI * 2); context.stroke();
     context.fillStyle = letter === result.finalLetter ? palette.accent : "rgba(255,255,255,.55)"; context.textAlign = "center"; context.textBaseline = "middle"; context.font = "600 18px \"Space Grotesk\", Arial, sans-serif"; context.fillText(letter, x, y + 1);
   });
-  if (result.tone === "marriage") drawMarriageRing(context, 967, 245, palette.accent, palette.soft);
+  drawRelationMotif(context, result.tone, 967, 245, palette.accent, palette.soft);
 
   context.fillStyle = "rgba(255,255,255,.56)"; context.textAlign = "left"; context.textBaseline = "alphabetic"; context.font = "600 18px \"IBM Plex Mono\", monospace"; context.fillText("FLAMES / FIELD READING", 86, 110);
   context.fillStyle = palette.accent; context.fillRect(86, 140, 76, 3); context.font = "600 16px \"IBM Plex Mono\", monospace"; context.fillText("KEPT SIGNAL / 06", 180, 149);
