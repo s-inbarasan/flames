@@ -59,4 +59,11 @@
 - [x] Create a premium FLAMES logo-based Open Graph image under 300 kB and package it for static hosting.
 - [x] Add complete SEO, Open Graph, Twitter, canonical, and schema metadata.
 - [x] Validate metadata and social image output before requesting public-repository confirmation.
-- [ ] Confirm the public GitHub repository target and publish the code only after approval.
+- [x] Confirm the public GitHub repository target and publish the code only after approval.
+
+## Public FLAMES repository package
+
+- [x] Write a premium README credited to Inbarasan with product, privacy, archive, and deployment guidance.
+- [x] Add essential public repository files for contributing, licensing, and deployment handoff.
+- [x] Create a new public GitHub repository and push the verified FLAMES project.
+- [x] Verify the public repository’s files, README rendering, and Vercel handoff instructions.
