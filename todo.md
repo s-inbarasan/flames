@@ -46,3 +46,9 @@
 - [x] Replace generic relation icons with the cohesive motif system in reveals, saved cards, and share cards.
 - [x] Add a Marriage-only celebration that is elegant, brief, and reduced-motion aware.
 - [x] Verify every relation treatment and the Marriage animation on desktop and mobile.
+
+## Vercel deployment readiness
+
+- [x] Inspect build, routing, assets, and environment assumptions for static Vercel hosting.
+- [x] Run production and deployment-focused checks, including a preview-server smoke test.
+- [x] Document the final Vercel configuration and any non-blocking deployment considerations.

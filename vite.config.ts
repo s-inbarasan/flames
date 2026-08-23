@@ -203,10 +203,19 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+const basePlugins = [react(), tailwindcss(), jsxLocPlugin()];
 
-export default defineConfig({
-  plugins,
+export default defineConfig(({ command }) => ({
+  // Vercel receives a pure static bundle; Manus runtime, storage proxy, and debug tools stay local to development.
+  plugins:
+    command === "serve"
+      ? [
+          ...basePlugins,
+          vitePluginManusRuntime(),
+          vitePluginManusDebugCollector(),
+          vitePluginStorageProxy(),
+        ]
+      : basePlugins,
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -238,4 +247,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));
