@@ -52,3 +52,11 @@
 - [x] Inspect build, routing, assets, and environment assumptions for static Vercel hosting.
 - [x] Run production and deployment-focused checks, including a preview-server smoke test.
 - [x] Document the final Vercel configuration and any non-blocking deployment considerations.
+
+## Social preview, SEO, and public GitHub handoff
+
+- [x] Audit existing social metadata and inspect the selected GitHub repository visibility and remote state.
+- [x] Create a premium FLAMES logo-based Open Graph image under 300 kB and package it for static hosting.
+- [x] Add complete SEO, Open Graph, Twitter, canonical, and schema metadata.
+- [x] Validate metadata and social image output before requesting public-repository confirmation.
+- [ ] Confirm the public GitHub repository target and publish the code only after approval.
