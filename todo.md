@@ -19,3 +19,10 @@
 - [x] Add note capture to the result card and include it in generated share images and text.
 - [x] Build a local saved-card gallery with preview, reopen, and remove controls.
 - [x] Validate persistence, share-card output, and responsive gallery presentation.
+
+## Portable archive and card refinement
+
+- [x] Add versioned archive export with a clear JSON file format and accessible download control.
+- [x] Add import validation, duplicate handling, and user-facing archive feedback.
+- [x] Redesign the generated share/download card with a more editorial relation template and no sparkle iconography.
+- [x] Verify scroll position, reduced-motion behavior, animations, and compact mobile screens.

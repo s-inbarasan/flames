@@ -1,10 +1,10 @@
 // Style reminder: Afterglow Relay — the result reveal is theatrical but composed, letting the tone change do the emotional work.
 
-import { Crown, Heart, Shield, Sparkles, Swords, UsersRound } from "lucide-react";
+import { Crown, Flower2, Heart, Shield, Swords, UsersRound } from "lucide-react";
 import { motion } from "framer-motion";
 import type { FlamesResult } from "@/lib/flames";
 
-const iconMap = { friends: UsersRound, love: Heart, affection: Sparkles, marriage: Crown, enemies: Swords, siblings: Shield } as const;
+const iconMap = { friends: UsersRound, love: Heart, affection: Flower2, marriage: Crown, enemies: Swords, siblings: Shield } as const;
 
 export function ResultReveal({ result }: { result: FlamesResult }) {
   const Icon = iconMap[result.tone];
@@ -12,4 +12,3 @@ export function ResultReveal({ result }: { result: FlamesResult }) {
     <div className="result-art" /><div className="result-reveal-copy"><span className="eyebrow">The letters have made their case</span><div className="result-icon"><Icon size={28} strokeWidth={1.5} /></div><h1>{result.label}</h1><p>{result.description}</p><div className="result-quote">“Looks like the universe has something to say.”</div></div><div className="result-stamp"><span>FLAMES</span><strong>{result.finalLetter}</strong></div>
   </motion.section>;
 }
-

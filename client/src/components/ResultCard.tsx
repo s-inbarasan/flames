@@ -38,11 +38,12 @@ export function ResultCard({ result, note, onNoteChange, onTryAgain }: ResultCar
   return <section className="result-card">
     <div className={`relation-share-card tone-${result.tone}`} style={cardStyle} aria-label={`${result.label} FLAMES relation card for ${result.first} and ${result.second}`}>
       <div className="share-card-grain" aria-hidden="true" /><div className="share-card-orbit" aria-hidden="true"><span>F</span><span>L</span><span>A</span><span>M</span><span>E</span><span>S</span></div>
-      <div className="share-card-head"><span>FLAMES / RELATION SIGNAL</span><i>{result.finalLetter}</i></div>
+      <div className="share-card-head"><span>FLAMES / FIELD READING</span><i>{result.finalLetter}</i></div>
+      <div className="share-card-signal" aria-hidden="true"><span>{result.first.charAt(0)}</span><i /><b>{result.second.charAt(0)}</b><small>NAME RELAY / 06</small></div>
       <div className="share-card-body"><span className="share-card-label">{palette.label}</span><h2>{result.label}</h2><p>{result.description}</p></div>
       <div className="share-card-pair"><span>{result.first}</span><i>×</i><span>{result.second}</span></div>
       {note.trim() && <div className="share-card-note"><span>A PERSONAL NOTE</span><p>“{note.trim()}”</p></div>}
-      <div className="share-card-foot"><span>TRADITIONAL FLAMES METHOD</span><span>FINAL LETTER / {result.finalLetter}</span></div>
+      <div className="share-card-foot"><span>TRADITIONAL FLAMES METHOD</span><span>RELATION CODE / {result.finalLetter}</span></div>
     </div>
     <div className="card-topline"><span className="eyebrow">Your share-ready card</span><span className="card-code">{result.tone.toUpperCase()} / 06</span></div>
     <div className="readout-grid"><div><span>FLAMES letter</span><strong>{result.finalLetter}</strong></div><div><span>Unmatched count</span><strong>{result.remainingCount}</strong></div><div><span>Matches crossed</span><strong>{result.commonLetters.length}</strong></div></div>

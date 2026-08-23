@@ -6,6 +6,7 @@ import App from "./App";
 import "./index.css";
 import "./relay-overrides.css";
 import "./cinematic-motion.css";
+import "./portable-archive-polish.css";
 import "./responsive-share-card.css";
 import "./saved-cards-gallery.css";
 
