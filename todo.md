@@ -67,3 +67,9 @@
 - [x] Add essential public repository files for contributing, licensing, and deployment handoff.
 - [x] Create a new public GitHub repository and push the verified FLAMES project.
 - [x] Verify the public repository’s files, README rendering, and Vercel handoff instructions.
+
+## App-logo social preview refinement
+
+- [x] Replace the current social preview image with the FLAMES app logo treatment while preserving the 1200×630 Open Graph canvas.
+- [x] Confirm the optimized Open Graph asset is below 300 kB and referenced by the page metadata and crawler files.
+- [x] Rebuild and verify the final social metadata before saving a new checkpoint.
