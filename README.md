@@ -1,7 +1,7 @@
 # FLAMES
 
 <p align="center">
-  <img src="./client/public/media/flames-og-preview.jpg" alt="FLAMES relay emblem on a cinematic charcoal field" width="760" />
+  <img src="./client/public/media/flames-app-logo-og.jpg" alt="FLAMES app logo on a cinematic charcoal field" width="760" />
 </p>
 
 <p align="center">
@@ -76,7 +76,7 @@ The repository includes `vercel.json` and a production build tailored for Vercel
 
 Vercel automatically provides `VERCEL_URL` for builds. The build script derives the canonical URL and social-preview URLs from it. For another static host, set `VITE_SITE_URL` to the final public URL in that host’s build environment or an untracked local `.env.local` file before building.
 
-The Open Graph image lives at `/media/flames-og-preview.jpg`. It is a 1200×630 premium brand image and is intentionally kept below 300 kB for fast social previews.
+The Open Graph image lives at `/media/flames-app-logo-og.jpg`. It places the FLAMES app logo on a 1200×630 cinematic charcoal field and is intentionally kept below 300 kB for fast social previews.
 
 ## Privacy
 
