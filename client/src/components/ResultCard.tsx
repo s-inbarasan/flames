@@ -39,17 +39,17 @@ export function ResultCard({ result, note, onNoteChange, onTryAgain }: ResultCar
   return <section className="result-card">
     <div className={`relation-share-card tone-${result.tone}`} style={cardStyle} aria-label={`${result.label} FLAMES relation card for ${result.first} and ${result.second}`}>
       <div className="share-card-grain" aria-hidden="true" /><div className="share-card-orbit" aria-hidden="true"><span>F</span><span>L</span><span>A</span><span>M</span><span>E</span><span>S</span></div>
-      <div className="share-card-head"><span>FLAMES / FIELD READING</span><RelationMotif tone={result.tone} className="relation-motif-share" /></div>
+      <div className="share-card-head"><span>FLAMES / VIBE CHECK</span><RelationMotif tone={result.tone} className="relation-motif-share" /></div>
       <div className="share-card-signal" aria-hidden="true"><span>{result.first.charAt(0)}</span><i /><b>{result.second.charAt(0)}</b><small>NAME RELAY / 06</small></div>
       <div className="share-card-body"><span className="share-card-label">{palette.label}</span><h2>{result.label}</h2><p>{result.description}</p></div>
       <div className="share-card-pair"><span>{result.first}</span><i>×</i><span>{result.second}</span></div>
       {note.trim() && <div className="share-card-note"><span>A PERSONAL NOTE</span><p>“{note.trim()}”</p></div>}
-      <div className="share-card-foot"><span>TRADITIONAL FLAMES METHOD</span><span>RELATION CODE / {result.finalLetter}</span></div>
+      <div className="share-card-foot"><span>OLD-SCHOOL FLAMES</span><span>FINAL LETTER / {result.finalLetter}</span></div>
     </div>
-    <div className="card-topline"><span className="eyebrow">Your share-ready card</span><span className="card-code">{result.tone.toUpperCase()} / 06</span></div>
-    <div className="readout-grid"><div><span>FLAMES letter</span><strong>{result.finalLetter}</strong></div><div><span>Unmatched count</span><strong>{result.remainingCount}</strong></div><div><span>Matches crossed</span><strong>{result.commonLetters.length}</strong></div></div>
-    <label className="personal-note"><span><strong>Leave a personal note</strong><small>Private until you share</small></span><Textarea value={note} maxLength={160} rows={3} placeholder="A little note to travel with this result…" onChange={(event) => onNoteChange(event.target.value)} /><em>{note.length}/160</em></label>
-    <div className="result-actions"><button className="button button-quiet" type="button" onClick={onTryAgain}><RotateCcw size={15} /> Try again</button><button className="button button-share" type="button" onClick={shareCard}>{action === "shared" ? <Check size={15} /> : <Send size={15} />} {action === "shared" ? "Sent" : "Share card"}</button><button className="button button-soft" type="button" onClick={downloadCard}>{action === "downloaded" ? <Check size={15} /> : <Download size={15} />} {action === "downloaded" ? "Saved" : "Download"}</button><button className="button button-soft" type="button" onClick={copyText}>{action === "copied" ? <Check size={15} /> : <Copy size={15} />} {action === "copied" ? "Copied" : "Copy"}</button></div>
-    <p className="share-help"><Share2 size={13} /> Share sends the premium card when your device supports it. Otherwise, download it and send it your way.</p>
+    <div className="card-topline"><span className="eyebrow">Your card is ready</span><span className="card-code">{result.tone.toUpperCase()} / 06</span></div>
+    <div className="readout-grid"><div><span>Final letter</span><strong>{result.finalLetter}</strong></div><div><span>Left over</span><strong>{result.remainingCount}</strong></div><div><span>Shared letters</span><strong>{result.commonLetters.length}</strong></div></div>
+    <label className="personal-note"><span><strong>Add a note</strong><small>Only goes out if you share</small></span><Textarea value={note} maxLength={160} rows={3} placeholder="Say something cute, funny, or chaotic..." onChange={(event) => onNoteChange(event.target.value)} /><em>{note.length}/160</em></label>
+    <div className="result-actions"><button className="button button-quiet" type="button" onClick={onTryAgain}><RotateCcw size={15} /> Try again</button><button className="button button-share" type="button" onClick={shareCard}>{action === "shared" ? <Check size={15} /> : <Send size={15} />} {action === "shared" ? "Sent" : "Share vibe"}</button><button className="button button-soft" type="button" onClick={downloadCard}>{action === "downloaded" ? <Check size={15} /> : <Download size={15} />} {action === "downloaded" ? "Saved" : "Save image"}</button><button className="button button-soft" type="button" onClick={copyText}>{action === "copied" ? <Check size={15} /> : <Copy size={15} />} {action === "copied" ? "Copied" : "Copy"}</button></div>
+    <p className="share-help"><Share2 size={13} /> Best for Stories + DMs. Share sends the image when your phone allows it.</p>
   </section>;
 }

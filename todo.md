@@ -76,9 +76,9 @@
 
 ## Mobile-first follow-up
 
-- [ ] Inspect live Vercel mobile and tablet states
-- [ ] Redesign touch navigation and persistent escape routes
-- [ ] Repair mobile input, calculation, result, gallery, and dialog layouts
-- [ ] Improve share actions and output guidance for Stories and DMs
-- [ ] Run typecheck, production build, and responsive smoke checks
+- [x] Inspect live Vercel mobile and tablet states
+- [x] Redesign touch navigation and persistent escape routes
+- [x] Repair mobile input, calculation, result, gallery, and dialog layouts
+- [x] Improve share actions and output guidance for Stories and DMs
+- [x] Run typecheck, production build, and responsive smoke checks
 - [ ] Save checkpoint and report deployment-ready status

@@ -28,3 +28,30 @@
   .result-rail-copy { margin: 18px 0 22px; }
   .result-rail-meta { margin: 23px 0 0; }
 }
+
+
+/* Branded scrollbars: quiet charcoal track, one coral signal. */
+html { scrollbar-width: thin; scrollbar-color: #ff6b5f #171b26; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: #171b26; }
+*::-webkit-scrollbar-thumb { border: 2px solid #171b26; border-radius: 999px; background: linear-gradient(180deg, #ff887c, #d94f55); }
+*::-webkit-scrollbar-thumb:hover { background: #ff9b91; }
+
+/* Keep the animated signal inside the YOU/THEM relay on touch screens. */
+@media (max-width: 760px) {
+  .name-connection:not(.compact) { display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; }
+  .name-connection:not(.compact)::before { left: 32px; right: 32px; height: 5px; opacity: .35; }
+  .name-connection:not(.compact) .connection-track { min-width: 0; height: 14px; overflow: hidden; border-radius: 999px; }
+  .name-connection:not(.compact) .connection-signal { margin-left: 0; }
+  .name-connection:not(.compact) .connection-label { white-space: nowrap; }
+  .name-connection:not(.compact) .connection-node { z-index: 1; }
+  .relation-share-card { aspect-ratio: 9 / 16; min-height: min(160vw, 620px); padding: clamp(18px, 5vw, 28px); }
+  .share-card-head { font-size: 8px; }
+  .share-card-orbit { top: 12%; right: 5%; transform: scale(.72); transform-origin: top right; }
+  .share-card-signal { margin-top: 7%; }
+  .share-card-body { max-width: 78%; }
+  .share-card-body h2 { font-size: clamp(38px, 12vw, 58px); }
+  .share-card-pair { margin-top: 7%; }
+  .share-card-foot { margin-top: 5%; }
+}
+@media (max-width: 380px) { *::-webkit-scrollbar { width: 7px; height: 7px; } .name-connection:not(.compact) { gap: 7px; padding-inline: 4px; } .name-connection:not(.compact)::before { left: 27px; right: 27px; } }

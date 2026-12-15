@@ -30,12 +30,12 @@ export interface FlamesResult {
 }
 
 const RESULT_DETAILS: Record<FlamesLetter, Pick<FlamesResult, "label" | "description" | "tone">> = {
-  F: { label: "Friends", description: "A steady spark, easy laughter, and a connection that knows how to keep its shape.", tone: "friends" },
-  L: { label: "Love", description: "There is a pull here — the kind that makes an ordinary moment feel like a scene.", tone: "love" },
-  A: { label: "Affection", description: "Warmth, curiosity, and a soft spot that keeps finding its way back.", tone: "affection" },
-  M: { label: "Marriage", description: "The letters are feeling serious. There is a long-game energy in this pairing.", tone: "marriage" },
-  E: { label: "Enemies", description: "A little friction, a lot of chemistry, and absolutely no shortage of plot.", tone: "enemies" },
-  S: { label: "Siblings", description: "Familiar mischief, shared instincts, and the comfort of knowing the same rhythm.", tone: "siblings" },
+  F: { label: "Friends", description: "Easy laughs, good energy, and a vibe that just works.", tone: "friends" },
+  L: { label: "Love", description: "There is a pull here. The kind that makes a normal day feel kinda cinematic.", tone: "love" },
+  A: { label: "Affection", description: "A soft spot, warm energy, and a reason to keep coming back.", tone: "affection" },
+  M: { label: "Marriage", description: "The letters are serious. This one has long-game energy.", tone: "marriage" },
+  E: { label: "Enemies", description: "A little friction, a lot of chemistry. The plot is plotting.", tone: "enemies" },
+  S: { label: "Siblings", description: "Shared chaos, inside jokes, and the same weird little rhythm.", tone: "siblings" },
 };
 
 export function normalizeName(value: string): string {
@@ -86,7 +86,7 @@ export function calculateFlames(first: string, second: string): FlamesResult {
 }
 
 export function resultShareText(result: FlamesResult): string {
-  const symbol = result.tone === "love" ? "♥" : "✦";
+  const symbol = result.tone === "love" ? "♥" : "·";
   return `${result.first} ${symbol} ${result.second} — FLAMES says ${result.label.toUpperCase()}.`;
 }
 
