@@ -1,6 +1,6 @@
 // Style reminder: Afterglow Relay — asymmetric editorial stage, charcoal surfaces, Cinder Coral action, and deliberate calculation motion.
 
-import { FormEvent, type CSSProperties, useEffect, useMemo, useState } from "react";
+import { FormEvent, type CSSProperties, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Archive, ArrowDownRight, ArrowLeft, ArrowRight, LockKeyhole, Radio } from "lucide-react";
 import { CalculationTimeline } from "@/components/CalculationTimeline";
 import { FlamesWheel } from "@/components/FlamesWheel";
@@ -24,6 +24,7 @@ type Phase = "input" | "calculating" | "result" | "gallery";
 function formatTime() { return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date()); }
 function makeHistoryItem(result: FlamesResult, note = "", previous?: Pick<HistoryItem, "id" | "timestamp" | "createdAt">): HistoryItem { return { id: previous?.id ?? `${Date.now()}`, first: result.first, second: result.second, label: result.label, letter: result.finalLetter, timestamp: previous?.timestamp ?? formatTime(), createdAt: previous?.createdAt ?? new Date().toISOString(), tone: result.tone, description: result.description, remainingCount: result.remainingCount, commonCount: result.commonLetters.length, note: note.slice(0, 160) }; }
 function restoreHistory(value: unknown): HistoryItem[] { if (!Array.isArray(value)) return []; return value.flatMap((entry) => { const item = entry as Partial<HistoryItem>; if (typeof item.first !== "string" || typeof item.second !== "string") return []; const restored = calculateFlames(item.first, item.second); const previous = item.id ? { id: item.id, timestamp: typeof item.timestamp === "string" ? item.timestamp : formatTime(), createdAt: typeof item.createdAt === "string" && !Number.isNaN(Date.parse(item.createdAt)) ? item.createdAt : new Date().toISOString() } : undefined; return [makeHistoryItem(restored, typeof item.note === "string" ? item.note : "", previous)]; }); }
+function resetViewport() { if (typeof window === "undefined") return; window.scrollTo({ top: 0, left: 0, behavior: "auto" }); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
 
 export default function Home() {
   const previewParams = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null;
@@ -50,6 +51,12 @@ export default function Home() {
     if (galleryPreview) return;
     try { const stored = window.localStorage.getItem(HISTORY_KEY); if (stored) setHistory(restoreHistory(JSON.parse(stored))); } catch { setHistory([]); }
   }, []);
+
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") return;
+    window.history.scrollRestoration = "manual";
+    resetViewport();
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== "calculating" || !result || calculationPreview) return;
@@ -85,17 +92,16 @@ export default function Home() {
     if (normalizeName(second).length > 36) nextErrors.second = "Keep it under 36 letters.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
-    setPersonalNote(""); setResult(calculateFlames(first.trim(), second.trim())); setPhase("calculating"); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20);
+    setPersonalNote(""); setResult(calculateFlames(first.trim(), second.trim())); setPhase("calculating");
   };
 
   const reset = () => {
     setPhase("input"); setResult(null); setPersonalNote(""); setTimelineStep(0); setEliminationStep(0); setErrors({});
-    window.setTimeout(() => document.getElementById("name-form")?.scrollIntoView({ behavior: "smooth", block: "start" }), 20);
   };
   const persist = (items: HistoryItem[]) => { try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(items)); } catch { /* best effort */ } };
-  const openGallery = () => { setArchiveNotice(""); setPhase("gallery"); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20); };
-  const recall = (item: HistoryItem) => { setFirst(item.first); setSecond(item.second); setPersonalNote(item.note); setPhase("input"); setResult(null); setErrors({}); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20); };
-  const openSaved = (item: HistoryItem) => { setResult(calculateFlames(item.first, item.second)); setPersonalNote(item.note); setPhase("result"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const openGallery = () => { setArchiveNotice(""); setPhase("gallery"); };
+  const recall = (item: HistoryItem) => { setFirst(item.first); setSecond(item.second); setPersonalNote(item.note); setPhase("input"); setResult(null); setErrors({}); };
+  const openSaved = (item: HistoryItem) => { setResult(calculateFlames(item.first, item.second)); setPersonalNote(item.note); setPhase("result"); };
   const removeSaved = (item: HistoryItem) => { setHistory((current) => { const next = current.filter((entry) => entry.id !== item.id); persist(next); return next; }); };
   const updatePersonalNote = (nextNote: string) => { const note = nextNote.slice(0, 160); setPersonalNote(note); if (!result) return; setHistory((current) => { const existing = current.find((item) => item.first === result.first && item.second === result.second); const record = makeHistoryItem(result, note, existing); const next = existing ? current.map((item) => item.id === existing.id ? record : item) : [record, ...current].slice(0, MAX_ARCHIVE_ITEMS); persist(next); return next; }); };
   const archiveKey = (item: Pick<HistoryItem, "first" | "second">) => [normalizeName(item.first), normalizeName(item.second)].sort().join("::");

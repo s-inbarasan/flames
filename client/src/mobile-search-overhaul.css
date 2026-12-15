@@ -7,3 +7,24 @@
 @media (max-width: 350px) { .topbar { padding: 0 12px; }.brand-lockup { gap: 8px; }.brand-lockup small { display: none; }.archive-trigger { padding-left: 7px; }.story-copy h1 { font-size: 47px; }.story-note { font-size: 10px; }.name-input-card { min-height: 126px; }.result-reveal { min-height: 306px; }.gallery-filter-panel { padding: 12px; }.filter-panel-top { font-size: 9px; }.date-filter { align-items: flex-start; flex-direction: column; gap: 7px; }.date-filter select { width: 100%; max-width: none; }.saved-gallery-card { min-height: 315px; }
   .timeline-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; overflow: visible; }.timeline-step { min-width: 0; min-height: 78px; padding: 9px 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 11px; background: rgba(9,11,18,.33); }.timeline-step:last-child { grid-column: 1 / -1; min-height: 60px; }.timeline-step::after { display: none; }.timeline-step .timeline-dot { flex: 0 0 auto; margin-top: 1px; }.timeline-step strong { display: block; overflow-wrap: normal; color: #d8d7d4; font-size: 9px; line-height: 1.18; }.timeline-step span:not(.timeline-dot) { display: block; margin-top: 5px; color: #858997; font-size: 8px; line-height: 1.25; }.timeline-footnote { margin-top: 14px; font-size: 9px; line-height: 1.45; }
 }
+
+/* Phase-transition guard: keep mobile state swaps pinned to the top and prevent filter swipes from leaking into page scroll. */
+@media (max-width: 760px) {
+  html { scroll-behavior: auto; overscroll-behavior-x: none; }
+  .flames-shell { overflow-anchor: none; }
+  .filter-chip-row { overscroll-behavior-inline: contain; }
+}
+
+/* Compact-tablet readout: preserve the mobile reading order before the wide two-column composition. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .result-content { grid-template-columns: minmax(0, 1fr); width: min(100%, 620px); gap: 22px; padding: 34px 0 48px; }
+  .result-card { width: 100%; }
+  .result-reveal { min-height: 420px; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .result-rail { padding: 26px 0 20px; }
+  .result-rail .section-index { margin-top: 24px; }
+  .result-rail-copy { margin: 18px 0 22px; }
+  .result-rail-meta { margin: 23px 0 0; }
+}

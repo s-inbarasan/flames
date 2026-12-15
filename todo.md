@@ -73,3 +73,12 @@
 - [x] Replace the current social preview image with the FLAMES app logo treatment while preserving the 1200×630 Open Graph canvas.
 - [x] Confirm the optimized Open Graph asset is below 300 kB and referenced by the page metadata and crawler files.
 - [x] Rebuild and verify the final social metadata before saving a new checkpoint.
+
+## Mobile-first follow-up
+
+- [ ] Inspect live Vercel mobile and tablet states
+- [ ] Redesign touch navigation and persistent escape routes
+- [ ] Repair mobile input, calculation, result, gallery, and dialog layouts
+- [ ] Improve share actions and output guidance for Stories and DMs
+- [ ] Run typecheck, production build, and responsive smoke checks
+- [ ] Save checkpoint and report deployment-ready status
