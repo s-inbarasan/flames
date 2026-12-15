@@ -113,3 +113,6 @@ This project is released under the [MIT License](./LICENSE).
 **Designed and created by Inbarasan.**
 
 FLAMES is a digital ritual for the curious: two names, one small experiment, and a reading worth keeping.
+[Portfolio](https://cook-inbarasan.vercel.app/)
+
+<p align="center"><a href="https://buymeacoffee.com/inbarasan"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48" /></a></p>
